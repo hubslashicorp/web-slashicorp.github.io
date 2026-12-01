@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Diarium · Proposta para escolas · SlashiCorp</title>
-<meta name="description" content="Diarium: diário de classe, notas, frequência, secretaria e área da família em uma plataforma só, no computador e no celular. Uma solução SlashiCorp.">
+<meta name="description" content="Diarium: diário de classe, notas, frequência, secretaria, financeiro e app da família em uma plataforma só, no computador e no celular. Uma solução SlashiCorp.">
 <meta property="og:title" content="Diarium: gestão acadêmica que a escola usa de verdade">
 <meta property="og:description" content="Diário de classe, notas, frequência, secretaria e app da família. Desenvolvido e operado pela SlashiCorp.">
 <meta property="og:image" content="https://slashicorp.com.br/img/logo-social.png">
@@ -78,6 +78,8 @@
   .shot .bar { height: 30px; display: flex; align-items: center; gap: 6px; padding: 0 12px; }
   .shot .bar i { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,.18); }
   .shot img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; }
+  .combo { position: relative; padding: 0 2.5rem 3rem 0; }
+  .combo .phone { position: absolute; right: 0; bottom: 0; width: 190px; }
   .caption { font: 500 .78rem var(--mono); color: var(--muted); margin-top: .8rem; }
 
   .split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 3rem; align-items: center; }
@@ -146,6 +148,8 @@
     .cover-main, .split, .split.rev { grid-template-columns: 1fr; gap: 2rem; }
     .cover-main .phone { justify-self: center; }
     .split.rev .text { order: -1; }
+    .combo { padding: 0; }
+    .combo .phone { position: static; width: min(240px, 60vw); margin: 1.5rem auto 0; }
     .g4 { grid-template-columns: repeat(2, minmax(0,1fr)); }
     .g3 { grid-template-columns: 1fr; }
     .pipe { grid-template-columns: 1fr; }
@@ -183,6 +187,8 @@
   <a href="#notas" aria-label="Notas"></a>
   <a href="#gestao" aria-label="Secretaria e direção"></a>
   <a href="#familia" aria-label="Família"></a>
+  <a href="#financeiro" aria-label="Financeiro"></a>
+  <a href="#gestao-financeira" aria-label="Gestão financeira"></a>
   <a href="#comunicacao" aria-label="Comunicação"></a>
   <a href="#seguranca" aria-label="Segurança e LGPD"></a>
   <a href="#tecnologia" aria-label="Tecnologia"></a>
@@ -203,7 +209,7 @@
         <div>
           <div class="kicker">gestão acadêmica · web e celular</div>
           <h1>O diário de classe que a escola <span class="accent">usa de verdade.</span></h1>
-          <p class="lead">Diário, frequência, notas, secretaria e <b>o app da família</b> em uma plataforma só. Feito para quem passa o dia no sistema, com a <b>marca da sua escola</b>.</p>
+          <p class="lead">Diário, frequência, notas, secretaria, <b>mensalidades</b> e <b>o app da família</b> em uma plataforma só. Feito para quem passa o dia no sistema, com a <b>marca da sua escola</b>.</p>
         </div>
         <div class="phone reveal"><img src="img/familia-inicio.webp" alt="Tela inicial da área da família no celular, com as pendências do responsável" width="390" height="664"></div>
       </div>
@@ -211,7 +217,7 @@
         <div><strong>4 perfis</strong><span>professor, secretaria, coordenação e família</span></div>
         <div><strong>Web e celular</strong><span>instalável na tela inicial</span></div>
         <div><strong>Dados isolados</strong><span>cada escola só vê os seus</span></div>
-        <div><strong>Login Google</strong><span>sem senhas para administrar</span></div>
+        <div><strong>Pix e boleto</strong><span>direto na conta da escola</span></div>
       </div>
     </div>
     <div class="scroll-hint">ROLE PARA BAIXO ↓</div>
@@ -231,6 +237,7 @@
             <li>Família sem visão de notas, faltas e recados</li>
             <li>Recados por grupos de mensagem, sem registro nem horário</li>
             <li>Pedidos à secretaria por papel ou telefone</li>
+            <li>Mensalidade controlada em planilha, cobrança feita à mão</li>
           </ul>
         </article>
         <article class="card after reveal">
@@ -241,6 +248,7 @@
             <li>Notas, faltas e agenda no celular dos responsáveis</li>
             <li>Conversas registradas, com horário definido pela escola</li>
             <li>Requerimentos com protocolo e acompanhamento on-line</li>
+            <li>Mensalidades com Pix e boleto, baixa e inadimplência à vista</li>
           </ul>
         </article>
       </div>
@@ -261,7 +269,7 @@
         <article class="card reveal">
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/></svg></div>
           <span class="who">secretaria</span><h3>Mantém a escola em dia</h3>
-          <p>Cadastros, turmas, horários, calendário, rematrícula, requerimentos e declarações.</p>
+          <p>Cadastros, turmas, horários, calendário, rematrícula, requerimentos, declarações e mensalidades.</p>
         </article>
         <article class="card reveal">
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div>
@@ -363,6 +371,48 @@
     </div>
   </section>
 
+  <section class="slide" id="financeiro">
+    <div class="wrap split rev">
+      <figure class="combo reveal" style="margin:0">
+        <div class="shot"><div class="bar"><i></i><i></i><i></i></div><img src="img/fin-cobrancas.webp" alt="Cobranças do mês na área da secretaria, com quem pagou e quem não pagou" width="1600" height="1000"></div>
+        <div class="phone"><img src="img/familia-financeiro.webp" alt="Mensalidade na área da família com QR code e Pix copia e cola" width="390" height="664"></div>
+      </figure>
+      <div class="text">
+        <div class="kicker reveal">financeiro</div>
+        <h2 class="reveal">Mensalidade paga pelo app, <span class="accent">direto na conta da escola</span></h2>
+        <p class="lead reveal">A família recebe a mensalidade no celular e paga pelo app do banco que já usa. O dinheiro nunca passa pelo Diarium.</p>
+        <ul class="checks reveal">
+          <li>Pix com a chave da própria escola<small>QR code e &ldquo;copia e cola&rdquo; em cada mensalidade, com qualquer banco ou carteira.</small></li>
+          <li>Boleto, Pix e cartão pelo intermediário<small>A escola conecta a conta dela e a baixa é automática quando o pagamento cai.</small></li>
+          <li>Conciliação pelo extrato<small>Envie o OFX do banco e confirme as sugestões: nada de conferir Pix um a um.</small></li>
+          <li>Mensalidades da turma em um clique<small>Sem repetir mês, com o responsável financeiro de cada aluno.</small></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" id="gestao-financeira">
+    <div class="wrap">
+      <div class="split">
+        <div class="text">
+          <div class="kicker reveal">gestão financeira</div>
+          <h2 class="reveal">Quem pagou, quem não pagou <span class="accent">e o que fazer</span></h2>
+          <p class="lead reveal">A secretaria administra as mensalidades sem planilha paralela, da emissão ao recibo.</p>
+        </div>
+        <figure class="reveal" style="margin:0">
+          <div class="shot"><div class="bar"><i></i><i></i><i></i></div><img src="img/fin-inadimplencia.webp" alt="Lista de inadimplência com valor atualizado, contato e negociação" width="1600" height="1000"></div>
+          <figcaption class="caption">// inadimplência · dados fictícios</figcaption>
+        </figure>
+      </div>
+      <div class="grid g4">
+        <article class="card reveal"><h3>Inadimplência</h3><p>Do maior atraso para o menor, com multa e juros calculados, WhatsApp com mensagem pronta e planilha.</p></article>
+        <article class="card reveal"><h3>Negociação</h3><p>Junte as parcelas em atraso num acordo com desconto e parcelamento; a família já vê as parcelas novas.</p></article>
+        <article class="card reveal"><h3>Descontos e bolsas</h3><p>Irmãos, funcionário, bolsa parcial ou integral, aplicados sozinhos nos meses de validade.</p></article>
+        <article class="card reveal"><h3>Recibos e relatórios</h3><p>Recibo de cada pagamento, declaração anual de quitação para o IR e fluxo de caixa do ano.</p></article>
+      </div>
+    </div>
+  </section>
+
   <section class="slide" id="comunicacao">
     <div class="wrap">
       <div class="kicker reveal">comunicação</div>
@@ -444,10 +494,10 @@
       <h2 class="reveal">O que vem a seguir</h2>
       <p class="lead reveal">O Diarium evolui junto com as escolas que o usam. Próximos passos já mapeados:</p>
       <div class="grid g2">
-        <article class="card reveal"><h3>Avisos no celular <span class="soon">próximo</span></h3><p>Notificação de comunicado, mensagem, falta e nota lançada, com preferência por tipo.</p></article>
+        <article class="card reveal"><h3>Avisos por e-mail <span class="soon">em andamento</span></h3><p>Comunicado novo e lembretes de mensalidade antes do vencimento, no dia e em atraso, com opção de não receber.</p></article>
+        <article class="card reveal"><h3>Notificações no celular <span class="soon">próximo</span></h3><p>Aviso de comunicado, mensagem, falta e nota lançada, com preferência por tipo.</p></article>
         <article class="card reveal"><h3>Justificativa de falta com atestado <span class="soon">próximo</span></h3><p>A família envia o motivo e o atestado; a escola aceita e a falta passa a justificada.</p></article>
         <article class="card reveal"><h3>Declarações com verificação <span class="soon plan">planejado</span></h3><p>A família emite a declaração e qualquer pessoa confere a autenticidade por um código.</p></article>
-        <article class="card reveal"><h3>Financeiro <span class="soon plan">planejado</span></h3><p>Mensalidades, boleto e Pix, extrato e negociação, integrados ao banco da escola.</p></article>
       </div>
     </div>
   </section>
