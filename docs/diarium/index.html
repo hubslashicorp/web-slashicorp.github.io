@@ -184,6 +184,16 @@
   .plans .card .for { font: 600 .75rem var(--mono); color: var(--accent); margin-bottom: .6rem; display: block; }
   .plans .card .btn { margin-top: auto; justify-content: center; }
   .plans .feat { border-color: rgba(42,245,192,.45); background: linear-gradient(170deg, rgba(42,245,192,.12), rgba(15,28,26,.82) 55%); position: relative; }
+  .plans .price { margin: 1.2rem 0 .2rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .45rem; }
+  .plans .price small { flex-basis: 100%; font: 600 .72rem var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+  .plans .price strong { font-size: 2.2rem; font-weight: 800; letter-spacing: -.03em; color: var(--text); line-height: 1.1; }
+  .plans .feat .price strong { color: var(--accent); }
+  .plans .price span { color: var(--muted); font-size: .9rem; }
+  .plans .card p.fine { font-size: .8rem; }
+  table.matrix { min-width: 0; }
+  table.matrix th:not(:first-child), table.matrix td:not(:first-child) { text-align: center; width: 8.5rem; }
+  table.matrix tr.grp td { font: 700 .75rem var(--mono); color: var(--accent); text-transform: uppercase; letter-spacing: .06em; background: rgba(42,245,192,.04); }
+  table.matrix .dash { color: rgba(255,255,255,.25); }
   .plans .feat .ribbon-tag { position: absolute; top: -.7rem; left: 1.5rem; font: 700 .68rem var(--mono); background: var(--accent); color: var(--bg); padding: .2rem .6rem; border-radius: 999px; }
 
   /* Perguntas */
@@ -248,7 +258,10 @@
     .topbar .btn span { display: none; }
     table { min-width: 0; font-size: .88rem; }
     th, td { padding: .75rem .8rem; }
-    th:nth-child(3), td:nth-child(3) { display: none; }
+    #comparativo th:nth-child(3), #comparativo td:nth-child(3) { display: none; }
+    table.matrix th:not(:first-child), table.matrix td:not(:first-child) { width: auto; padding: .75rem .4rem; }
+    table.matrix { font-size: .82rem; }
+    table.matrix thead th { font-size: .62rem; letter-spacing: 0; }
     .cover .btns .btn { flex: 1 1 100%; justify-content: center; }
   }
 
@@ -652,12 +665,14 @@
     <div class="wrap">
       <div class="kicker reveal">módulos</div>
       <h2 class="reveal">Comece pelo que a escola <span class="accent">precisa hoje</span></h2>
-      <p class="lead reveal">A proposta é montada para o tamanho da sua escola. Os módulos se somam quando fizer sentido.</p>
+      <p class="lead reveal">Preço por aluno ativo, com a proposta fechada para o tamanho da sua escola. Os módulos se somam quando fizer sentido.</p>
       <div class="grid g3 plans">
         <article class="card reveal">
           <span class="for">acadêmico + família</span>
           <h3>Essencial</h3>
           <p>Para tirar o diário do papel e aproximar a família.</p>
+          <div class="price"><small>a partir de</small><strong>R$ 5,90</strong><span>por aluno/mês</span></div>
+          <p class="fine">Implantação e treinamento à parte.</p>
           <ul>
             <li>Diário, chamada e notas</li>
             <li>Secretaria, rematrícula e requerimentos</li>
@@ -671,6 +686,8 @@
           <span class="for">essencial + financeiro</span>
           <h3>Completo</h3>
           <p>Escola e caixa no mesmo sistema, sem planilha paralela.</p>
+          <div class="price"><small>a partir de</small><strong>R$ 9,90</strong><span>por aluno/mês</span></div>
+          <p class="fine">Sem taxa do Diarium por pagamento recebido.</p>
           <ul>
             <li>Tudo do Essencial</li>
             <li>Mensalidades por plano de série</li>
@@ -684,6 +701,8 @@
           <span class="for">projeto sob medida</span>
           <h3>Integração bancária</h3>
           <p>Para a escola que quer cobrar direto pelo banco dela.</p>
+          <div class="price"><small>a partir de</small><strong>R$ 15.000</strong><span>por banco</span></div>
+          <p class="fine">Projeto único, somado ao plano Completo.</p>
           <ul>
             <li>Itaú, Bradesco, Santander, Inter e outros</li>
             <li>Boleto e Pix registrados no convênio da escola</li>
@@ -693,6 +712,56 @@
           <a class="btn btn-ghost" href="#contato">Conversar sobre integração</a>
         </article>
       </div>
+    </div>
+  </section>
+
+  <section class="slide" id="planos">
+    <div class="wrap">
+      <div class="kicker reveal">recursos por plano</div>
+      <h2 class="reveal">Tudo o que vem <span class="accent">em cada plano</span></h2>
+      <p class="lead reveal">O Essencial cuida da escola e da família. O Completo soma o financeiro inteiro, da emissão ao recibo. A integração leva a cobrança para o banco da escola.</p>
+      <div class="table-wrap reveal">
+        <table class="matrix">
+          <thead>
+            <tr><th scope="col">Recurso</th><th scope="col">Essencial</th><th scope="col" class="us">Completo</th><th scope="col">Integração</th></tr>
+          </thead>
+          <tbody>
+            <tr class="grp"><td colspan="4">Acadêmico</td></tr>
+            <tr><td>Diário, chamada em lote, plano de aula e aulas geminadas</td><td><span class="y">✓</span></td><td><span class="y">✓</span></td><td><span class="y">✓</span></td></tr>
+            <tr><td>Notas por fase, média ponderada, recuperação e fechamento</td><td><span class="y">✓</span></td><td><span class="y">✓</span></td><td><span class="y">✓</span></td></tr>
+            <tr><td>Importação de alunos e de notas de planilha</td><td><span class="y">✓</span></td><td><span class="y">✓</span></td><td><span class="y">✓</span></td></tr>
+            <tr><td>Relatório descritivo do infantil, ocorrências e horários</td><td><span class="y">✓</span></td><td><span class="y">✓</span></td><td><span class="y">✓</span></td></tr>
+            <tr class="grp"><td colspan="4">Secretaria e direção</td></tr>
+            <tr><td>Cadastros e configuração guiada</td><td><span class="y">✓</span></td><td><span class="y">✓</span></td><td><span class="y">✓</span></td></tr>
+            <tr><td>Rematrícula on-line e requerimentos com protocolo</td><td><span class="y">✓</span></td><td><span class="y">✓</span></td><td><span class="y">✓</span></td></tr>
+            <tr><td>Relatórios por turma e aluno, declarações e calendário</td><td><span class="y">✓</span></td><td><span class="y">✓</span></td><td><span class="y">✓</span></td></tr>
+            <tr class="grp"><td colspan="4">Família e comunicação</td></tr>
+            <tr><td>App da família com a marca da escola, sem loja</td><td><span class="y">✓</span></td><td><span class="y">✓</span></td><td><span class="y">✓</span></td></tr>
+            <tr><td>Notas, frequência, agenda e ocorrências no celular</td><td><span class="y">✓</span></td><td><span class="y">✓</span></td><td><span class="y">✓</span></td></tr>
+            <tr><td>Comunicados com leitura, conversas e pesquisas</td><td><span class="y">✓</span></td><td><span class="y">✓</span></td><td><span class="y">✓</span></td></tr>
+            <tr><td>Aviso de comunicado por e-mail</td><td><span class="y">✓</span></td><td><span class="y">✓</span></td><td><span class="y">✓</span></td></tr>
+            <tr class="grp"><td colspan="4">Financeiro</td></tr>
+            <tr><td>Mensalidades por turma e por plano de série, reajuste em lote</td><td><span class="dash">—</span></td><td><span class="y">✓</span></td><td><span class="y">✓</span></td></tr>
+            <tr><td>Pix com a chave da escola (QR code e copia e cola)</td><td><span class="dash">—</span></td><td><span class="y">✓</span></td><td><span class="y">✓</span></td></tr>
+            <tr><td>Boleto, Pix e cartão pelo intermediário, com baixa automática</td><td><span class="dash">—</span></td><td><span class="y">✓</span></td><td><span class="y">✓</span></td></tr>
+            <tr><td>Conciliação pelo extrato do banco (OFX)</td><td><span class="dash">—</span></td><td><span class="y">✓</span></td><td><span class="y">✓</span></td></tr>
+            <tr><td>Inadimplência com multa e juros, contato e planilha</td><td><span class="dash">—</span></td><td><span class="y">✓</span></td><td><span class="y">✓</span></td></tr>
+            <tr><td>Descontos, bolsas e acordos; proposta de acordo pela família</td><td><span class="dash">—</span></td><td><span class="y">✓</span></td><td><span class="y">✓</span></td></tr>
+            <tr><td>Régua de cobrança por e-mail</td><td><span class="dash">—</span></td><td><span class="y">✓</span></td><td><span class="y">✓</span></td></tr>
+            <tr><td>Recibos, declaração anual de quitação e fluxo de caixa</td><td><span class="dash">—</span></td><td><span class="y">✓</span></td><td><span class="y">✓</span></td></tr>
+            <tr><td>Mensalidade, Pix e recibos na área da família</td><td><span class="dash">—</span></td><td><span class="y">✓</span></td><td><span class="y">✓</span></td></tr>
+            <tr class="grp"><td colspan="4">Banco direto</td></tr>
+            <tr><td>Boleto e Pix no convênio da própria escola</td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="y">✓</span></td></tr>
+            <tr><td>Baixa automática pelo banco, sem intermediário</td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="y">✓</span></td></tr>
+            <tr class="grp"><td colspan="4">Atendimento</td></tr>
+            <tr><td>Suporte por e-mail e WhatsApp em horário comercial</td><td><span class="y">✓</span></td><td><span class="y">✓</span></td><td><span class="y">✓</span></td></tr>
+            <tr><td>Treinamento da equipe e das famílias</td><td><span class="y">✓</span></td><td><span class="y">✓</span></td><td><span class="y">✓</span></td></tr>
+            <tr><td>Acompanhamento do primeiro mês de cobrança</td><td><span class="dash">—</span></td><td><span class="y">✓</span></td><td><span class="y">✓</span></td></tr>
+            <tr><td>Homologação com o banco e implantação dedicada</td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="y">✓</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note reveal">Valores &ldquo;a partir de&rdquo;, por aluno ativo e sem impostos; a proposta final considera o número de alunos, a implantação e o prazo do contrato.</p>
     </div>
   </section>
 
