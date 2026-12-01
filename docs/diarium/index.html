@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diarium · Proposta para escolas · SlashiCorp</title>
+<meta name="description" content="Diarium: diário de classe, notas, frequência, secretaria e área da família em uma plataforma só, no computador e no celular. Uma solução SlashiCorp.">
+<meta property="og:title" content="Diarium: gestão acadêmica que a escola usa de verdade">
+<meta property="og:description" content="Diário de classe, notas, frequência, secretaria e app da família. Desenvolvido e operado pela SlashiCorp.">
+<meta property="og:image" content="https://slashicorp.com.br/img/logo-social.png">
+<link rel="icon" href="img/diarium.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  /* Identidade SlashiCorp (a mesma de apresentacao.html): fundo escuro, verde-água, Inter e JetBrains Mono. */
+  :root {
+    --bg: #060d0c; --bg-2: #0b1514; --surface: #0f1c1a; --surface-2: #142624;
+    --line: rgba(255,255,255,.08); --text: #e8f1ef; --muted: #8fa6a2;
+    --accent: #2af5c0; --accent-2: #02896e;
+    --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 400 1rem/1.65 var(--font); -webkit-font-smoothing: antialiased; }
+  body::before, body::after { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+  body::before {
+    background:
+      radial-gradient(60rem 34rem at 82% -8%, rgba(42,245,192,.15), transparent 60%),
+      radial-gradient(50rem 30rem at 12% 112%, rgba(2,137,110,.24), transparent 60%),
+      var(--bg);
+  }
+  body::after {
+    background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 48px 48px; opacity: .55;
+    -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 45%, #000 35%, transparent 100%);
+    mask-image: radial-gradient(ellipse 75% 70% at 50% 45%, #000 35%, transparent 100%);
+  }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; text-decoration: none; }
+  h1, h2, h3 { margin: 0 0 .5em; line-height: 1.12; letter-spacing: -.02em; }
+  h1 { font-size: clamp(2.3rem, 5.6vw, 4rem); font-weight: 800; }
+  h2 { font-size: clamp(1.8rem, 3.6vw, 2.6rem); font-weight: 700; }
+  h3 { font-size: 1.12rem; font-weight: 600; }
+  p { margin: 0 0 1em; color: var(--muted); }
+  .accent { color: var(--accent); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+  .slide { min-height: 100vh; min-height: 100svh; display: flex; align-items: center; padding: clamp(4rem, 9vh, 6rem) 0; border-bottom: 1px solid var(--line); position: relative; }
+  .wrap { width: min(100% - 2rem, 1160px); margin-inline: auto; }
+  .kicker { font: 700 .9rem/1 var(--mono); letter-spacing: .02em; color: var(--accent); margin-bottom: 1.2rem; display: flex; align-items: center; gap: .55rem; }
+  .kicker::before { content: "//"; color: var(--accent-2); }
+  .lead { font-size: clamp(1.05rem, 1.6vw, 1.22rem); max-width: 60ch; }
+
+  /* Capa */
+  .brand { display: flex; align-items: center; gap: 1.1rem; margin-bottom: 3rem; }
+  .brand .slashi { height: 40px; width: auto; }
+  .brand .x { color: var(--muted); font: 500 .9rem var(--mono); }
+  .brand .diarium { display: flex; align-items: center; gap: .55rem; font-weight: 700; font-size: 1.35rem; letter-spacing: -.01em; }
+  .brand .diarium img { width: 34px; height: 34px; }
+  .cover-main { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3.5rem; align-items: center; }
+  .cover h1 { letter-spacing: -.035em; line-height: 1.03; }
+  .cover .lead b { color: var(--text); font-weight: 600; }
+  .stats { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; margin-top: 3rem; }
+  .stats div { background: rgba(15,28,26,.82); padding: 1.2rem; }
+  .stats strong { display: block; font-size: 1.1rem; color: var(--text); }
+  .stats span { color: var(--muted); font-size: .88rem; }
+  .scroll-hint { position: absolute; bottom: 1.5rem; left: 50%; transform: translateX(-50%); font: 500 .75rem var(--mono); color: var(--muted); letter-spacing: .1em; }
+
+  /* Telas do produto */
+  .phone { width: 260px; border-radius: 38px; padding: 9px; background: #1b2c29; border: 1px solid rgba(255,255,255,.12); box-shadow: 0 30px 80px -20px rgba(0,0,0,.7), 0 0 0 1px rgba(42,245,192,.08); }
+  .phone img { border-radius: 30px; width: 100%; height: auto; aspect-ratio: 390 / 664; object-fit: cover; object-position: top; }
+  .phones { display: flex; gap: 1.2rem; justify-content: center; align-items: flex-start; }
+  .phones .phone { width: min(240px, 30vw); }
+  .phones .phone:nth-child(2) { margin-top: 2.5rem; }
+  .shot { border-radius: 14px; overflow: hidden; border: 1px solid rgba(255,255,255,.12); background: #1b2c29; box-shadow: 0 30px 80px -24px rgba(0,0,0,.75); }
+  .shot .bar { height: 30px; display: flex; align-items: center; gap: 6px; padding: 0 12px; }
+  .shot .bar i { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,.18); }
+  .shot img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; }
+  .caption { font: 500 .78rem var(--mono); color: var(--muted); margin-top: .8rem; }
+
+  .split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 3rem; align-items: center; }
+  .split.rev { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+
+  /* Cards */
+  .grid { display: grid; gap: 1rem; margin-top: 2.5rem; }
+  .g4 { grid-template-columns: repeat(4, minmax(0,1fr)); }
+  .g3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+  .g2 { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .card { background: rgba(15,28,26,.78); backdrop-filter: blur(6px); border: 1px solid var(--line); border-radius: 16px; padding: 1.5rem; }
+  .card p { margin: 0; font-size: .95rem; }
+  .card .ico { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: rgba(42,245,192,.1); color: var(--accent); margin-bottom: 1rem; }
+  .card .ico svg { width: 22px; height: 22px; }
+  .card .who { font: 600 .75rem var(--mono); color: var(--accent); display: block; margin-bottom: .5rem; text-transform: lowercase; }
+  .checks { list-style: none; padding: 0; margin: 1.6rem 0 0; display: grid; gap: .7rem; }
+  .checks.two { grid-template-columns: repeat(2, minmax(0,1fr)); gap: .7rem 2rem; }
+  .checks li { padding-left: 1.6rem; position: relative; color: var(--text); }
+  .checks li small { display: block; color: var(--muted); font-size: .88rem; }
+  .checks li::before { content: "✓"; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+
+  /* Antes e depois */
+  .vs { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2.5rem; }
+  .vs .card h3 { font: 700 .85rem var(--mono); text-transform: uppercase; letter-spacing: .06em; }
+  .vs .before h3 { color: #f57a6b; }
+  .vs .after { border-color: rgba(42,245,192,.35); }
+  .vs .after h3 { color: var(--accent); }
+  .vs ul { margin: 0; padding-left: 1.1rem; color: var(--muted); display: grid; gap: .45rem; }
+  .vs .after ul { color: var(--text); }
+
+  /* Pipeline */
+  .pipe { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: .75rem; margin-top: 2rem; counter-reset: s; }
+  .pipe div { position: relative; background: rgba(15,28,26,.78); border: 1px solid var(--line); border-radius: 14px; padding: 1.1rem .9rem; text-align: center; }
+  .pipe div::before { counter-increment: s; content: "0" counter(s); display: block; font: 600 .75rem var(--mono); color: var(--accent); margin-bottom: .4rem; }
+  .pipe div:not(:last-child)::after { content: "→"; position: absolute; right: -.68rem; top: 50%; transform: translateY(-50%); color: var(--accent); font-weight: 700; z-index: 1; }
+  .pipe b { display: block; font-size: .95rem; }
+  .pipe small { color: var(--muted); font: 500 .72rem var(--mono); }
+
+  .steps .card b { font: 600 .8rem var(--mono); color: var(--accent); display: block; margin-bottom: .6rem; }
+  .soon { display: inline-block; font: 600 .68rem var(--mono); color: var(--bg); background: var(--accent); padding: .12rem .5rem; border-radius: 999px; margin-left: .4rem; vertical-align: middle; }
+  .soon.plan { background: transparent; color: var(--muted); border: 1px solid var(--line); }
+
+  /* CTA */
+  .cta { text-align: center; background: radial-gradient(50rem 25rem at 50% 110%, rgba(42,245,192,.14), transparent 60%); }
+  .cta .lead { margin-inline: auto; }
+  .btns { display: flex; flex-wrap: wrap; justify-content: center; gap: .8rem; margin-top: 2rem; }
+  .btn { display: inline-flex; align-items: center; gap: .5rem; padding: .95rem 1.6rem; border-radius: 999px; font-weight: 600; border: 1px solid transparent; transition: transform .2s, background .2s; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn svg { width: 20px; height: 20px; fill: currentColor; }
+  .btn-primary { background: var(--accent); color: #032019; }
+  .btn-primary:hover { background: #5ff7d2; }
+  .btn-ghost { border-color: rgba(42,245,192,.55); background: rgba(42,245,192,.07); }
+  .foot { margin-top: 3.5rem; font-size: .82rem; color: var(--muted); }
+  .foot img { height: 30px; margin: 0 auto 1rem; opacity: .9; }
+  .note { font-size: .8rem; color: var(--muted); margin-top: 1.4rem; }
+
+  .dots { position: fixed; right: 1.2rem; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: .7rem; z-index: 10; }
+  .dots a { width: 9px; height: 9px; border-radius: 50%; background: rgba(255,255,255,.22); transition: background .2s, transform .2s; }
+  .dots a.on { background: var(--accent); transform: scale(1.35); }
+
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .reveal { opacity: 1; transform: none; transition: none; } .btn:hover { transform: none; } }
+
+  @media (max-width: 960px) {
+    .cover-main, .split, .split.rev { grid-template-columns: 1fr; gap: 2rem; }
+    .cover-main .phone { justify-self: center; }
+    .split.rev .text { order: -1; }
+    .g4 { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .g3 { grid-template-columns: 1fr; }
+    .pipe { grid-template-columns: 1fr; }
+    .pipe div:not(:last-child)::after { content: "↓"; right: 50%; top: auto; bottom: -.95rem; transform: translateX(50%); }
+    .stats { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .dots { display: none; }
+  }
+  @media (max-width: 640px) {
+    .g4, .g2, .vs { grid-template-columns: 1fr; }
+    .checks.two { grid-template-columns: 1fr; }
+    .slide { min-height: auto; }
+    .scroll-hint { display: none; }
+    .phones .phone:nth-child(3) { display: none; }
+    .phones .phone { width: 44vw; }
+    .brand { flex-wrap: wrap; gap: .8rem; }
+  }
+
+  /* Impressão / PDF: um slide por página, com as cores da marca. */
+  @media print {
+    @page { size: A4 landscape; margin: 0; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body::after, .dots, .scroll-hint { display: none; }
+    .slide { min-height: 100vh; break-after: page; border: 0; }
+    .reveal { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="dots" aria-label="Seções">
+  <a href="#inicio" aria-label="Início"></a>
+  <a href="#problema" aria-label="O problema"></a>
+  <a href="#perfis" aria-label="Para quem"></a>
+  <a href="#professor" aria-label="Professor"></a>
+  <a href="#notas" aria-label="Notas"></a>
+  <a href="#gestao" aria-label="Secretaria e direção"></a>
+  <a href="#familia" aria-label="Família"></a>
+  <a href="#comunicacao" aria-label="Comunicação"></a>
+  <a href="#seguranca" aria-label="Segurança e LGPD"></a>
+  <a href="#tecnologia" aria-label="Tecnologia"></a>
+  <a href="#implantacao" aria-label="Implantação"></a>
+  <a href="#evolucao" aria-label="Evolução"></a>
+  <a href="#contato" aria-label="Contato"></a>
+</nav>
+
+<main>
+  <section class="slide cover" id="inicio">
+    <div class="wrap">
+      <div class="brand">
+        <img class="slashi" src="../../img/logo-horizontal.png" alt="SlashiCorp">
+        <span class="x" aria-hidden="true">apresenta</span>
+        <span class="diarium"><img src="img/diarium.svg" alt="">Diarium</span>
+      </div>
+      <div class="cover-main">
+        <div>
+          <div class="kicker">gestão acadêmica · web e celular</div>
+          <h1>O diário de classe que a escola <span class="accent">usa de verdade.</span></h1>
+          <p class="lead">Diário, frequência, notas, secretaria e <b>o app da família</b> em uma plataforma só. Feito para quem passa o dia no sistema, com a <b>marca da sua escola</b>.</p>
+        </div>
+        <div class="phone reveal"><img src="img/familia-inicio.webp" alt="Tela inicial da área da família no celular, com as pendências do responsável" width="390" height="664"></div>
+      </div>
+      <div class="stats">
+        <div><strong>4 perfis</strong><span>professor, secretaria, coordenação e família</span></div>
+        <div><strong>Web e celular</strong><span>instalável na tela inicial</span></div>
+        <div><strong>Dados isolados</strong><span>cada escola só vê os seus</span></div>
+        <div><strong>Login Google</strong><span>sem senhas para administrar</span></div>
+      </div>
+    </div>
+    <div class="scroll-hint">ROLE PARA BAIXO ↓</div>
+  </section>
+
+  <section class="slide" id="problema">
+    <div class="wrap">
+      <div class="kicker reveal">o problema</div>
+      <h2 class="reveal">Sistema escolar lento custa tempo <span class="accent">todo dia</span></h2>
+      <p class="lead reveal">Professores perdem minutos em cada chamada, a secretaria refaz cadastros e a família só descobre a nota baixa no boletim.</p>
+      <div class="vs">
+        <article class="card before reveal">
+          <h3>Como costuma ser</h3>
+          <ul>
+            <li>Telas antigas, muitos cliques e nada funciona no celular</li>
+            <li>Prazos de lançamento descobertos tarde</li>
+            <li>Família sem visão de notas, faltas e recados</li>
+            <li>Recados por grupos de mensagem, sem registro nem horário</li>
+            <li>Pedidos à secretaria por papel ou telefone</li>
+          </ul>
+        </article>
+        <article class="card after reveal">
+          <h3>Com o Diarium</h3>
+          <ul>
+            <li>Chamada em lote: todos começam presentes, marca só quem faltou</li>
+            <li>Prazo de cada fase sempre à vista, com aviso do que falta</li>
+            <li>Notas, faltas e agenda no celular dos responsáveis</li>
+            <li>Conversas registradas, com horário definido pela escola</li>
+            <li>Requerimentos com protocolo e acompanhamento on-line</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" id="perfis">
+    <div class="wrap">
+      <div class="kicker reveal">para quem</div>
+      <h2 class="reveal">Uma plataforma, cada pessoa com a sua tela</h2>
+      <p class="lead reveal">As permissões seguem o papel de cada um: o professor vê as próprias turmas, a coordenação acompanha todas e a família vê só os filhos.</p>
+      <div class="grid g4">
+        <article class="card reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
+          <span class="who">professor</span><h3>Registra a aula em poucos cliques</h3>
+          <p>Aula, chamada, plano e notas por turma e disciplina, no computador ou no celular dentro da sala.</p>
+        </article>
+        <article class="card reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/></svg></div>
+          <span class="who">secretaria</span><h3>Mantém a escola em dia</h3>
+          <p>Cadastros, turmas, horários, calendário, rematrícula, requerimentos e declarações.</p>
+        </article>
+        <article class="card reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div>
+          <span class="who">coordenação e direção</span><h3>Acompanha tudo</h3>
+          <p>Supervisiona diários, relatórios por turma e por aluno, ocorrências e conversas com as famílias.</p>
+        </article>
+        <article class="card reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+          <span class="who">família</span><h3>Sabe o que acontece</h3>
+          <p>Notas, frequência, agenda, comunicados e conversa com os professores, direto no celular.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" id="professor">
+    <div class="wrap split">
+      <div class="text">
+        <div class="kicker reveal">professor</div>
+        <h2 class="reveal">A chamada do dia em <span class="accent">segundos</span></h2>
+        <p class="lead reveal">O professor abre a turma, escreve o que trabalhou e marca só quem faltou. Funciona no celular, dentro da sala.</p>
+        <ul class="checks reveal">
+          <li>Diário por turma e disciplina, com aulas geminadas</li>
+          <li>Chamada em lote: presente, ausente ou justificada</li>
+          <li>Plano de aula que a família também acompanha</li>
+          <li>Relatório descritivo da educação infantil, com importação do Word</li>
+          <li>Substituição de professor e quadro de horários</li>
+        </ul>
+      </div>
+      <figure class="reveal" style="margin:0">
+        <div class="shot"><div class="bar"><i></i><i></i><i></i></div><img src="img/professor-chamada.webp" alt="Tela de aula e chamada do professor, com a lista de alunos" width="1600" height="1000"></div>
+        <figcaption class="caption">// aula e chamada · dados fictícios da escola de demonstração</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="slide" id="notas">
+    <div class="wrap split rev">
+      <figure class="reveal" style="margin:0">
+        <div class="shot"><div class="bar"><i></i><i></i><i></i></div><img src="img/professor-notas.webp" alt="Planilha de notas com média ponderada, recuperação e abas coloridas de cada trimestre" width="1600" height="1000"></div>
+        <figcaption class="caption">// planilha de notas por fase · dados fictícios</figcaption>
+      </figure>
+      <div class="text">
+        <div class="kicker reveal">notas e fases</div>
+        <h2 class="reveal">Média calculada, <span class="accent">prazo à vista</span></h2>
+        <p class="lead reveal">Cada fase (bimestre, trimestre) é uma aba colorida com o prazo de registro. A média se calcula sozinha.</p>
+        <ul class="checks reveal">
+          <li>Instrumentos com peso e média ponderada</li>
+          <li>Recuperação com regra por fase</li>
+          <li>Média anual, situação e presença mínima de 75%</li>
+          <li>Importação de notas de planilha</li>
+          <li>Fechamento do diário por fase</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" id="gestao">
+    <div class="wrap">
+      <div class="split">
+        <div class="text">
+          <div class="kicker reveal">secretaria e direção</div>
+          <h2 class="reveal">A escola inteira em <span class="accent">um painel</span></h2>
+          <p class="lead reveal">O painel mostra o que espera a equipe: requerimentos, rematrículas a conferir, prazos e eventos.</p>
+        </div>
+        <figure class="reveal" style="margin:0">
+          <div class="shot"><div class="bar"><i></i><i></i><i></i></div><img src="img/admin-painel.webp" alt="Painel da administração com pendências, avisos e próximos prazos" width="1600" height="1000"></div>
+        </figure>
+      </div>
+      <div class="grid g4">
+        <article class="card reveal"><h3>Cadastros</h3><p>Usuários, períodos, fases, séries, disciplinas, turmas, alunos e alocações, com edição na própria lista e configuração guiada.</p></article>
+        <article class="card reveal"><h3>Rematrícula on-line</h3><p>A família confirma e revisa os dados; a secretaria confere e aprova.</p></article>
+        <article class="card reveal"><h3>Requerimentos</h3><p>Pedidos com protocolo, tipos definidos pela escola e fila de atendimento.</p></article>
+        <article class="card reveal"><h3>Relatórios e documentos</h3><p>Notas e presença por turma, relatório individual, declarações de matrícula e frequência, prontos para imprimir.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" id="familia">
+    <div class="wrap split rev">
+      <div class="phones reveal" aria-label="Telas da área da família no celular">
+        <div class="phone"><img src="img/familia-resumo.webp" alt="Resumo do aluno com média geral e presença" width="390" height="664"></div>
+        <div class="phone"><img src="img/familia-notas.webp" alt="Boletim do aluno por trimestre" width="390" height="664"></div>
+        <div class="phone"><img src="img/familia-conversas.webp" alt="Conversas da família com a escola" width="390" height="664"></div>
+      </div>
+      <div class="text">
+        <div class="kicker reveal">app da família</div>
+        <h2 class="reveal">A família abre e sabe <span class="accent">o que fazer</span></h2>
+        <p class="lead reveal">A tela inicial começa pelo que precisa do responsável, com prazo primeiro. Depois, tudo de cada filho em abas curtas.</p>
+        <ul class="checks reveal">
+          <li>Notas, gráfico de desempenho e avaliações</li>
+          <li>Frequência por disciplina e falta por falta</li>
+          <li>Horário, próximas aulas e agenda da escola</li>
+          <li>Ocorrências, relatórios e devolutiva da família</li>
+          <li>Rematrícula, pesquisas e requerimentos</li>
+          <li>Instala na tela inicial, sem loja de aplicativos</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" id="comunicacao">
+    <div class="wrap">
+      <div class="kicker reveal">comunicação</div>
+      <h2 class="reveal">Escola e família conversando, <span class="accent">com regras</span></h2>
+      <p class="lead reveal">Sai o grupo de mensagens sem controle; entra um canal oficial, registrado e com horário.</p>
+      <div class="grid g3">
+        <article class="card reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+          <h3>Conversas em tempo real</h3>
+          <p>Professor fala com as famílias das próprias turmas. Coordenação e direção leem tudo e recebem denúncias. Nenhuma mensagem é apagada, e a escola define o horário.</p>
+        </article>
+        <article class="card reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></div>
+          <h3>Comunicados com leitura</h3>
+          <p>Avisos para a escola toda ou para turmas, com marcação de lido para cada responsável.</p>
+        </article>
+        <article class="card reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
+          <h3>Pesquisas institucionais</h3>
+          <p>A escola pergunta, a família responde no celular e o resultado aparece resumido.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" id="seguranca">
+    <div class="wrap">
+      <div class="kicker reveal">segurança e LGPD</div>
+      <h2 class="reveal">Dados de menores tratados <span class="accent">com cuidado</span></h2>
+      <p class="lead reveal">A proteção não depende só da tela: está no banco de dados, no login e em cada permissão.</p>
+      <ul class="checks two reveal">
+        <li>Isolamento por escola no próprio banco<small>Cada consulta só enxerga os dados da escola em uso (Row-Level Security no Postgres).</small></li>
+        <li>Login com Google<small>O sistema não guarda senha de ninguém da escola.</small></li>
+        <li>Permissão por papel<small>Professor, secretaria, coordenação, direção e família veem só o que precisam.</small></li>
+        <li>Foto do aluno só com autorização<small>Reduzida e guardada com consentimento do responsável; sem ele, nunca aparece.</small></li>
+        <li>Ficha médica separada<small>Dado de saúde em tabela própria, com acesso restrito.</small></li>
+        <li>Registro preservado<small>Mensagens não são apagadas e pedidos têm protocolo.</small></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide" id="tecnologia">
+    <div class="wrap">
+      <div class="kicker reveal">feito pela SlashiCorp</div>
+      <h2 class="reveal">A sua escola, a sua marca, <span class="accent">sem drama no deploy</span></h2>
+      <p class="lead reveal">O Diarium é desenvolvido e operado pela SlashiCorp com o mesmo processo de entrega que a SlashiCorp usa nos projetos dos clientes: cada mudança é testada e publicada de forma automática e reversível.</p>
+      <div class="pipe reveal">
+        <div><b>Mudança</b><small>revisão</small></div>
+        <div><b>Testes</b><small>automáticos</small></div>
+        <div><b>Build</b><small>versionado</small></div>
+        <div><b>Publicação</b><small>sem parar</small></div>
+        <div><b>Produção</b><small>monitorada</small></div>
+      </div>
+      <div class="grid g3">
+        <article class="card reveal"><h3>Identidade da escola</h3><p>Logo, cor principal com contraste verificado e endereço próprio de entrada para a equipe e as famílias.</p></article>
+        <article class="card reveal"><h3>Funciona no celular</h3><p>Telas pensadas para o polegar, sem rolagem lateral, e instalação na tela inicial.</p></article>
+        <article class="card reveal"><h3>Acessível</h3><p>Meta WCAG 2.1 AA: contraste, foco visível, teclado e respeito ao movimento reduzido.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" id="implantacao">
+    <div class="wrap">
+      <div class="kicker reveal">implantação</div>
+      <h2 class="reveal">Da conversa ao primeiro dia de aula</h2>
+      <div class="grid g4 steps">
+        <article class="card reveal"><b>01</b><h3>Diagnóstico</h3><p>Entendemos a rotina da escola, as regras de média e o sistema atual. É gratuito.</p></article>
+        <article class="card reveal"><b>02</b><h3>Configuração</h3><p>Escola, logo, cores, fases, séries e turmas, com a configuração guiada.</p></article>
+        <article class="card reveal"><b>03</b><h3>Migração</h3><p>Importação de alunos em lote e de notas de planilha, conferida com a secretaria.</p></article>
+        <article class="card reveal"><b>04</b><h3>Treinamento e suporte</h3><p>Treinamos equipe e famílias e acompanhamos o primeiro período letivo de perto.</p></article>
+      </div>
+      <p class="note reveal">Há uma escola de demonstração com dados fictícios para a sua equipe experimentar cada perfil antes de decidir.</p>
+    </div>
+  </section>
+
+  <section class="slide" id="evolucao">
+    <div class="wrap">
+      <div class="kicker reveal">em evolução</div>
+      <h2 class="reveal">O que vem a seguir</h2>
+      <p class="lead reveal">O Diarium evolui junto com as escolas que o usam. Próximos passos já mapeados:</p>
+      <div class="grid g2">
+        <article class="card reveal"><h3>Avisos no celular <span class="soon">próximo</span></h3><p>Notificação de comunicado, mensagem, falta e nota lançada, com preferência por tipo.</p></article>
+        <article class="card reveal"><h3>Justificativa de falta com atestado <span class="soon">próximo</span></h3><p>A família envia o motivo e o atestado; a escola aceita e a falta passa a justificada.</p></article>
+        <article class="card reveal"><h3>Declarações com verificação <span class="soon plan">planejado</span></h3><p>A família emite a declaração e qualquer pessoa confere a autenticidade por um código.</p></article>
+        <article class="card reveal"><h3>Financeiro <span class="soon plan">planejado</span></h3><p>Mensalidades, boleto e Pix, extrato e negociação, integrados ao banco da escola.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide cta" id="contato">
+    <div class="wrap">
+      <div class="kicker reveal" style="justify-content:center">próximo passo</div>
+      <h2 class="reveal">Vamos levar o Diarium para a sua escola?</h2>
+      <p class="lead reveal">Agende uma demonstração. Mostramos cada perfil com dados fictícios e montamos a proposta para o tamanho da sua escola.</p>
+      <div class="btns reveal">
+        <a class="btn btn-primary" href="https://wa.me/5511939350218?text=Ol%C3%A1!%20Vi%20a%20apresenta%C3%A7%C3%A3o%20do%20Diarium%20e%20quero%20agendar%20uma%20demonstra%C3%A7%C3%A3o%20para%20a%20minha%20escola." target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.45 9.9-9.91A9.87 9.87 0 0 0 12.04 2zm5.8 14.1c-.24.68-1.4 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11a16.6 16.6 0 0 1-1.65-.61c-2.9-1.25-4.79-4.17-4.94-4.36-.14-.2-1.18-1.57-1.18-3s.75-2.13 1.02-2.42c.27-.3.58-.37.78-.37h.56c.18 0 .42-.07.66.5.24.58.82 2 .89 2.15.07.15.12.32.02.51-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.6.17.3.77 1.27 1.65 2.06 1.13 1.01 2.08 1.32 2.38 1.47.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.72.81 2.02.96.3.15.5.22.57.35.07.12.07.7-.17 1.38z"/></svg>
+          Agendar demonstração
+        </a>
+        <a class="btn btn-ghost" href="mailto:contato@slashicorp.com.br?subject=Diarium%20para%20a%20minha%20escola">contato@slashicorp.com.br</a>
+        <a class="btn btn-ghost" href="https://slashicorp.com.br" target="_blank" rel="noopener">slashicorp.com.br</a>
+      </div>
+      <div class="foot">
+        <img src="../../img/logo-horizontal.png" alt="SlashiCorp">
+        Diarium é um produto SlashiCorp · Hub Slash Information Corp Ltda · CNPJ 37.599.889/0001-85
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  const dots = [...document.querySelectorAll('.dots a')];
+  const spy = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) dots.forEach(d => d.classList.toggle('on', d.getAttribute('href') === '#' + e.target.id));
+  }), { threshold: .5 });
+  document.querySelectorAll('.slide').forEach(s => spy.observe(s));
+</script>
+</body>
+</html>
